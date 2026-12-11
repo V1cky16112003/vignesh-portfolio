@@ -42,12 +42,12 @@ export type Content = {
 export const defaultContent: Content = {
     landing: {
         headline: ["I build AI agents,", "then check whether", "their evaluations hold up."],
-        intro: "I'm Vignesh Ram Sivakumar, an AI engineer in London finishing an MSc in Data Science at King's College London. I work on agentic RAG, MCP servers and ML evaluation.",
-        status: "London, UK. Available for full-time roles now.",
+        intro: "I'm Vignesh Ram Sivakumar, an AI engineer in Chennai, India, with an MSc Data Science from King's College London (Distinction, 2026). I work on agentic RAG, MCP servers and ML evaluation.",
+        status: "Chennai, India. Immediate joiner, open to Bengaluru.",
     },
     about: {
         paragraphs: [
-            "I'm an MSc Data Science student at King's College London (71.7% in semester one, on track for a Distinction) who builds agentic systems end to end. That covers a production LangGraph RAG agent over 50,000 ArXiv papers with a Critic-driven retry loop and a CI-gated RAGAS quality bar, and an MCP server that lets Claude Desktop and Claude Web drive an app directly.",
+            "I hold an MSc Data Science from King's College London (Distinction, 2026) and build agentic systems end to end. That covers a production LangGraph RAG agent over 50,000 ArXiv papers with a Critic-driven retry loop and a CI-gated RAGAS quality bar, and an MCP server that lets Claude Desktop and Claude Web drive an app directly.",
             "My final-year project audits a published IEEE TAFFC 2025 emotion-recognition benchmark and shows its headline number is an evaluation-leakage artefact, backed by statistically validated honest baselines. At a stealth startup I designed the authorization policy layer for an AI agent security runtime, mapping the OWASP Agentic and LLM Top 10 onto a Cedar-ready decision matrix.",
         ],
         outcomes: [
@@ -77,6 +77,7 @@ export const defaultContent: Content = {
             description: [
                 "Engineered a four-node LangGraph agent (Planner → Executor → Critic → Reporter) with a Critic-driven retry loop, shipped as a full-stack platform over 50,000 ArXiv ML papers — FastAPI backend on Hugging Face Spaces, React 18/Vite frontend on Vercel, with GitHub Actions CI/CD running a RAGAS quality gate that blocks merges below 0.80 faithfulness or 0.75 answer relevancy.",
                 "Built a two-stage ingestion pipeline embedding abstracts with Nomic-embed-text-v2 (768-dim) into Neon Postgres via pgvector with HNSW indexing, and an LLM routing layer — Groq Llama 3.3 70B primary with automatic Gemini 2.5 Flash fallback — with metrics logged to MLflow on DagsHub.",
+                "The live demo requires a free sign-in (GitHub or email link). A 60-second walkthrough video is coming soon.",
             ],
             tech: ["LangGraph", "FastAPI", "PostgreSQL (pgvector)", "Groq", "Gemini 2.5 Flash", "React 18", "Docker", "GitHub Actions", "MLflow"],
             link: "https://github.com/V1cky16112003/research-intelligence-agent",
@@ -154,10 +155,10 @@ export const defaultContent: Content = {
         },
     ],
     contact: {
-        lead: "I'm in London and available for full-time AI engineering roles now. Email is the fastest way to reach me.",
+        lead: "I'm in Chennai, India, an immediate joiner and open to Bengaluru. Email is the fastest way to reach me.",
         email: "vigneshsiva9889@gmail.com",
-        phone: "+44 07818460941",
-        location: "London, UK",
+        phone: "+91 9789015970, +44 07818460941",
+        location: "Chennai, India",
         github: "https://github.com/V1cky16112003",
         linkedin: "https://www.linkedin.com/in/vignesh-ram-sivakumar",
         certifications: [
