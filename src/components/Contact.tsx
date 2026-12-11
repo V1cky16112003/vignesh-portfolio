@@ -19,9 +19,11 @@ const Contact = () => {
                     <dl className="contact-details">
                         <div>
                             <dt>Phone</dt>
-                            <dd>
-                                <a href={toTel(contact.phone)}>{contact.phone}</a>
-                            </dd>
+                            {contact.phone.split(",").map((number) => (
+                                <dd key={number}>
+                                    <a href={toTel(number)}>{number.trim()}</a>
+                                </dd>
+                            ))}
                         </div>
                         <div>
                             <dt>Location</dt>
@@ -65,10 +67,7 @@ const Contact = () => {
             </section>
             <footer className="footer">
                 <p>
-                    Vignesh Ram Sivakumar, 2026. Designed and built by{" "}
-                    <a className="footer-quiet" href="/admin">
-                        me.
-                    </a>
+                    Vignesh Ram Sivakumar, 2026. Designed and built by me.
                 </p>
             </footer>
         </>
