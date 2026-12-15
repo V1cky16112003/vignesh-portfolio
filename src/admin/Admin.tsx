@@ -1,5 +1,5 @@
 import { type FormEvent, useEffect, useState } from "react";
-import { upload } from "@vercel/blob/client";
+import { uploadPresigned } from "@vercel/blob/client";
 import { type Content, CV_URL, defaultContent, videoUrl, withDefaults } from "../content";
 import { Field, LinesField, ListEditor, ParagraphsField, tidy } from "./fields";
 import "./admin.css";
@@ -364,10 +364,9 @@ const VideoField = ({ value, onChange }: { value: string | null; onChange: (path
         if (!file) return;
         if (!file.type.startsWith("video/")) return setState("Choose a video file (MP4 works everywhere).");
         try {
-            const blob = await upload(`videos/${file.name}`, file, {
+            const blob = await uploadPresigned(`videos/${Date.now()}-${file.name.replace(/[^\w.-]+/g, "-")}`, file, {
                 access: "private",
                 handleUploadUrl: "/api/video",
-                multipart: file.size > 50_000_000,
                 onUploadProgress: ({ percentage }) => setState(`Uploading… ${Math.round(percentage)}%`),
             });
             onChange(blob.pathname);

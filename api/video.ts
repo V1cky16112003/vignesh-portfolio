@@ -1,5 +1,5 @@
-import { get } from "@vercel/blob";
-import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
+import { get, issueSignedToken } from "@vercel/blob";
+import { handleUploadPresigned, type HandleUploadPresignedBody } from "@vercel/blob/client";
 import { isAuthed, json, unauthorized } from "./_auth.js";
 
 const PREFIX = "videos/";
@@ -30,26 +30,33 @@ export async function GET(request: Request) {
     return new Response(result.stream, { status: headers.has("content-range") ? 206 : 200, headers });
 }
 
-// POST: token exchange for direct browser-to-Blob uploads (videos exceed the 4.5 MB function body limit).
+const TYPES = ["video/mp4", "video/webm", "video/quicktime"];
+
+// POST: presigned URL for direct browser-to-Blob uploads (videos exceed the 4.5 MB function body limit).
+// Presigned, not handleUpload: the store authenticates with OIDC and has no read-write token to sign client tokens.
 export async function POST(request: Request) {
-    const body = (await request.json()) as HandleUploadBody;
-    // The completion callback comes from Vercel and is verified by handleUpload; token requests must come from /admin.
-    if (body.type === "blob.generate-client-token" && !isAuthed(request)) return unauthorized();
+    const body = (await request.json()) as HandleUploadPresignedBody;
+    // Completion callbacks come from Vercel and are signature-checked; URL requests must come from /admin.
+    if (body.type === "blob.generate-presigned-url" && !isAuthed(request)) return unauthorized();
 
     try {
         return json(
-            await handleUpload({
+            await handleUploadPresigned({
                 body,
                 request,
-                onBeforeGenerateToken: async (pathname) => {
-                    if (!pathname.startsWith(PREFIX)) throw new Error("Invalid path");
-                    return {
-                        allowedContentTypes: ["video/mp4", "video/webm", "video/quicktime"],
+                getSignedToken: async (pathname) => {
+                    if (!pathname.startsWith(PREFIX) || pathname.includes("..")) throw new Error("Invalid path");
+                    const token = await issueSignedToken({
+                        pathname,
+                        operations: ["put"],
+                        allowedContentTypes: TYPES,
                         maximumSizeInBytes: MAX_BYTES,
-                        addRandomSuffix: true,
+                    });
+                    return {
+                        token,
+                        urlOptions: { allowedContentTypes: TYPES, maximumSizeInBytes: MAX_BYTES },
                     };
                 },
-                onUploadCompleted: async () => {},
             }),
         );
     } catch (error) {
