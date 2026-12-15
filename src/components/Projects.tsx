@@ -33,6 +33,17 @@ const Projects = () => {
                             <span className="visually-hidden">Built with: </span>
                             {project.tech.join(", ")}
                         </p>
+                        {project.demo && (
+                            <a
+                                className="project-link"
+                                href={project.demo}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Live demo
+                                <span className="visually-hidden"> for {project.title}</span>
+                            </a>
+                        )}
                         {project.link && (
                             <a
                                 className="project-link"

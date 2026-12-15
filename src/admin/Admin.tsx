@@ -19,6 +19,7 @@ const clean = (c: Content): Content => ({
         description: tidy(p.description),
         tech: tidy(p.tech),
         link: p.link?.trim() || null,
+        demo: p.demo?.trim() || null,
     })),
     sections: c.sections.map((s) => ({ ...s, paragraphs: tidy(s.paragraphs) })),
     contact: { ...c.contact, certifications: tidy(c.contact.certifications) },
@@ -177,6 +178,12 @@ const Admin = () => {
                                     onChange={(description) => update({ ...p, description })}
                                 />
                                 <LinesField label="Built with" value={p.tech} onChange={(tech) => update({ ...p, tech })} />
+                                <Field
+                                    label="Demo link"
+                                    value={p.demo ?? ""}
+                                    onChange={(demo) => update({ ...p, demo })}
+                                    hint="Leave empty to hide the link."
+                                />
                                 <Field
                                     label="GitHub link"
                                     value={p.link ?? ""}

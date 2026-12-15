@@ -11,6 +11,7 @@ export type Project = {
     description: string[];
     tech: string[];
     link: string | null;
+    demo?: string | null;
 };
 
 export type CareerItem = { year: string; role: string; company: string; description: string };
