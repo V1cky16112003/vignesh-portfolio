@@ -1,5 +1,6 @@
 import { type FormEvent, useEffect, useState } from "react";
-import { type Content, CV_URL, defaultContent, withDefaults } from "../content";
+import { upload } from "@vercel/blob/client";
+import { type Content, CV_URL, defaultContent, videoUrl, withDefaults } from "../content";
 import { Field, LinesField, ListEditor, ParagraphsField, tidy } from "./fields";
 import "./admin.css";
 
@@ -178,6 +179,10 @@ const Admin = () => {
                                     onChange={(description) => update({ ...p, description })}
                                 />
                                 <LinesField label="Built with" value={p.tech} onChange={(tech) => update({ ...p, tech })} />
+                                <VideoField
+                                    value={p.video ?? null}
+                                    onChange={(video) => update({ ...p, video })}
+                                />
                                 <Field
                                     label="Demo link"
                                     value={p.demo ?? ""}
@@ -349,6 +354,45 @@ const Login = ({ onSignedIn, notice }: { onSignedIn: () => void; notice: string 
                 </button>
             </form>
         </main>
+    );
+};
+
+const VideoField = ({ value, onChange }: { value: string | null; onChange: (path: string | null) => void }) => {
+    const [state, setState] = useState("");
+
+    const pick = async (file: File | undefined) => {
+        if (!file) return;
+        if (!file.type.startsWith("video/")) return setState("Choose a video file (MP4 works everywhere).");
+        try {
+            const blob = await upload(`videos/${file.name}`, file, {
+                access: "private",
+                handleUploadUrl: "/api/video",
+                multipart: file.size > 50_000_000,
+                onUploadProgress: ({ percentage }) => setState(`Uploading… ${Math.round(percentage)}%`),
+            });
+            onChange(blob.pathname);
+            setState(`Uploaded ${file.name}. Press Save to publish it.`);
+        } catch (error) {
+            setState(`Upload failed: ${(error as Error).message}. If you were signed out, sign in again.`);
+        }
+    };
+
+    return (
+        <div className="admin-field">
+            <label>Demo video</label>
+            {value && (
+                <>
+                    <video className="admin-video" src={videoUrl(value)} controls muted preload="metadata" />
+                    <button type="button" className="button" onClick={() => onChange(null)}>
+                        Remove video
+                    </button>
+                </>
+            )}
+            <input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={(e) => pick(e.target.files?.[0])} />
+            <p className="admin-hint" role="status">
+                {state || "MP4 (H.264), up to 500 MB. Plays muted on the project card; keep it under 90 seconds."}
+            </p>
+        </div>
     );
 };
 

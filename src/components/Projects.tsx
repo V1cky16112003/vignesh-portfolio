@@ -1,4 +1,5 @@
 import { useContent } from "../content";
+import ProjectVideo from "./ProjectVideo";
 import "./styles/Projects.css";
 
 const Projects = () => {
@@ -14,6 +15,7 @@ const Projects = () => {
                     className={project.featured ? "project project-featured" : "project"}
                     key={project.title}
                 >
+                    {project.video && <ProjectVideo path={project.video} title={project.title} />}
                     <div className="project-meta">
                         {project.kind.map((part, i) => (
                             <p key={part} className={i === 0 ? "project-kind" : undefined}>

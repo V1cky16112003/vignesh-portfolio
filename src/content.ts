@@ -12,6 +12,8 @@ export type Project = {
     tech: string[];
     link: string | null;
     demo?: string | null;
+    // Blob pathname of an uploaded demo video, served through /api/video.
+    video?: string | null;
 };
 
 export type CareerItem = { year: string; role: string; company: string; description: string };
@@ -192,3 +194,4 @@ export const ContentContext = createContext<Content>(defaultContent);
 export const useContent = () => useContext(ContentContext);
 
 export const toTel = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "").replace(/^\+440/, "+44")}`;
+export const videoUrl = (path: string) => `/api/video?p=${encodeURIComponent(path)}`;
