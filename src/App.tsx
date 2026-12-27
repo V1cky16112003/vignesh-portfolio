@@ -1,18 +1,16 @@
 import { lazy, Suspense } from "react";
-import MainContainer from "./components/MainContainer";
 
-// Visitors never download the admin code.
-const Admin = lazy(() => import("./admin/Admin"));
+// The admin page and the public site load separately: visitors never download the admin code,
+// and each side has its own global styles.
+const Admin = lazy(async () => {
+    await import("./index.css");
+    return import("./admin/Admin");
+});
+const MainContainer = lazy(() => import("./components/MainContainer"));
 
 const App = () => {
-    if (window.location.pathname.replace(/\/$/, "") === "/admin") {
-        return (
-            <Suspense fallback={null}>
-                <Admin />
-            </Suspense>
-        );
-    }
-    return <MainContainer />;
+    const isAdmin = window.location.pathname.replace(/\/$/, "") === "/admin";
+    return <Suspense fallback={null}>{isAdmin ? <Admin /> : <MainContainer />}</Suspense>;
 };
 
 export default App;
