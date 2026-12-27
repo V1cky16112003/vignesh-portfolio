@@ -5,16 +5,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vignesh Ram Sivakumar, AI Engineer in Chennai, India</title>
-  <meta name="description" content="AI engineer in Chennai, India, immediate joiner, open to Bengaluru. I build agentic RAG systems and MCP servers, and audit ML evaluations. MSc Data Science, King's College London (Distinction, 2026)." />
+  <meta name="description" content="AI engineer in Chennai, India. Immediate joiner, available for full-time AI/ML roles anywhere in India. I build agentic RAG systems and MCP servers, and audit ML evaluations. MSc Data Science, King's College London (Distinction, 2026)." />
   <link rel="canonical" href="https://www.vigneshramsivakumar.me/" />
-  <meta name="theme-color" content="#EEF0EA" />
+  <meta name="theme-color" content="#191919" />
 
   <!-- Link previews (LinkedIn, Slack, iMessage, X) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vignesh Ram Sivakumar" />
   <meta property="og:url" content="https://www.vigneshramsivakumar.me/" />
   <meta property="og:title" content="Vignesh Ram Sivakumar, AI Engineer in Chennai, India" />
-  <meta property="og:description" content="I build AI agents, then check whether their evaluations hold up. Chennai, India, immediate joiner, open to Bengaluru." />
+  <meta property="og:description" content="I build AI agents, then check whether their evaluations hold up. Immediate joiner in Chennai, available for full-time AI/ML roles anywhere in India." />
   <meta property="og:image" content="https://www.vigneshramsivakumar.me/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -25,9 +25,8 @@
   <meta name="twitter:image" content="https://www.vigneshramsivakumar.me/og-image.png" />
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <!-- Self-hosted fonts, preloaded so the headline paints in its real face -->
+  <!-- Self-hosted font, preloaded so the headline paints in its real face -->
   <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <script type="application/ld+json">
     {
@@ -62,11 +61,25 @@
     }
   </script>
 
+  <style>
+    .dark { background: #191919; color-scheme: dark; }
+  </style>
   <script>
-    // Apply a saved theme before first paint to avoid a flash.
-    try {
-      if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
-    } catch (e) {}
+    // Runs before the first paint. The site is always dark; /admin uses the theme saved in this browser.
+    if (/^\/admin\/?$/.test(location.pathname)) {
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch (e) {}
+    } else {
+      document.documentElement.className = "dark";
+      // Ask for the saved content now, so it is ready by the time the page's code is.
+      var early = document.createElement("link");
+      early.rel = "preload";
+      early.as = "fetch";
+      early.crossOrigin = "anonymous";
+      early.href = "/api/content";
+      document.head.appendChild(early);
+    }
   </script>
 </head>
 

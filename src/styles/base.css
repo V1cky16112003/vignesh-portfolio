@@ -1,0 +1,342 @@
+/* Shared by the front page and the chat. The admin page has its own styles in index.css. */
+@font-face {
+    font-family: "Newsreader";
+    src: url("/fonts/newsreader-latin.woff2") format("woff2");
+    font-weight: 300 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+    --bg: #191919;
+    --side: #1f1f1f;
+    --box: #303030;
+    --line: #404040;
+    --rule: #303030;
+    --on: #404040;
+    --text: #efefef;
+    --body: #dededb;
+    --soft: #a3a3a0;
+    --amber: #e49c06;
+    --blue: #6aabf1;
+    --pink: #c43f76;
+    --ui: system-ui, "Segoe UI", -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+    --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+[hidden]:not([hidden="until-found"]) {
+    display: none !important;
+}
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 13px/1.4 var(--ui);
+    -webkit-text-size-adjust: 100%;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd {
+    margin: 0;
+}
+ul,
+ol {
+    padding: 0;
+    list-style: none;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+button,
+input,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+button {
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+}
+section:focus {
+    outline: none;
+}
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+/* Words that have not been written out yet (lib/typewriter.ts) */
+::highlight(unwritten) {
+    color: transparent;
+}
+
+.vh {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.skip {
+    position: fixed;
+    left: 12px;
+    top: -60px;
+    background: var(--box);
+    padding: 10px 14px;
+    border-radius: 8px;
+    z-index: 60;
+}
+.skip:focus {
+    top: 10px;
+}
+
+/* Icons, buttons and bars */
+.i {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.ic {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    flex: none;
+}
+.ic:hover {
+    background: #ffffff14;
+}
+.ic:disabled {
+    color: #777;
+    background: none;
+    cursor: default;
+}
+.snow-button[aria-pressed="false"] {
+    color: #777;
+}
+.bar {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    flex: none;
+}
+.btn,
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 5px 13px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: var(--text);
+}
+.btn:hover,
+.chip:hover {
+    background: #ffffff12;
+}
+.cv {
+    color: var(--blue);
+    padding: 8px 6px;
+    white-space: nowrap;
+}
+.cv:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.switch {
+    margin-left: auto;
+    display: flex;
+    background: #2a2a2a;
+    border-radius: 8px;
+}
+.switch > * {
+    width: 34px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    color: var(--soft);
+}
+.switch a:hover {
+    color: var(--text);
+}
+.switch .on {
+    background: #555;
+    color: #fff;
+}
+
+/* Snow and the dinosaur */
+.snow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.buddy-spot {
+    display: contents;
+}
+#buddy {
+    position: absolute;
+    right: 8px;
+    bottom: 100%;
+    width: 130px;
+    height: 56px;
+    border-radius: 0;
+}
+#buddy canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+}
+#buddy.fly {
+    position: fixed;
+    inset: auto;
+    z-index: 60;
+    transform-origin: 0 0;
+}
+
+/* The travelling edge around a door or tile as it opens (lib/motion.ts) */
+.frame {
+    position: fixed;
+    z-index: 50;
+    pointer-events: none;
+    border: 1px solid #6a6a6a;
+    box-shadow: 0 24px 80px #000c;
+}
+
+/* Demo videos */
+.reel {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000 center / cover;
+    border: 1px solid var(--rule);
+}
+.reel video {
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--ratio, 1.6);
+    object-fit: cover;
+}
+.reel:has(video[controls]):focus-within {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+.pp {
+    position: absolute;
+    right: 9px;
+    bottom: 9px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #191919d9;
+    display: grid;
+    place-items: center;
+}
+.pp:hover {
+    background: #000;
+}
+
+/* Content that both parts show */
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.mail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+}
+.nums {
+    display: grid;
+    gap: 14px;
+}
+.nums dt {
+    font: 400 34px/1.1 var(--serif);
+    font-variant-numeric: lining-nums;
+    color: var(--text);
+}
+.nums dd {
+    color: var(--soft);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 3px;
+}
+
+dialog {
+    border: 1px solid var(--line);
+    background: #262626;
+    color: var(--text);
+    border-radius: 14px;
+    padding: 0;
+    width: min(600px, 100% - 28px);
+    margin-top: 14vh;
+    box-shadow: 0 24px 70px #000c;
+}
+dialog::backdrop {
+    background: #0009;
+}
+
+@media (max-width: 860px) {
+    .btn,
+    .chip {
+        min-height: 44px;
+    }
+    .ic,
+    .pp {
+        width: 44px;
+        height: 44px;
+    }
+    .switch > * {
+        width: 46px;
+        height: 44px;
+    }
+    .bar {
+        height: 52px;
+    }
+    .cv {
+        padding: 12px 6px;
+    }
+    .cv span {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
