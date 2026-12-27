@@ -32,7 +32,7 @@ export type ChatProps = {
 
 const LIBRARY = chatLink("library");
 const THINKING_MS = 520;
-const SNOW_AVOIDS = ".hello h1, .hello p, .picks, .asks a > span, .bar .where, .bar .cv";
+const SNOW_AVOIDS = ".hello h1, .hello p, .picks, .asks a > span, .bar .where, .bar .cv, #note";
 
 const greeting = () => {
     const hour = new Date().getHours();
@@ -216,6 +216,7 @@ const Chat = ({ works, place, active, snowing, onSnow, onOpen }: ChatProps) => {
                 </div>
                 <MessageBox active={active} view={view} onAsk={ask} />
                 <Starters chats={chats} />
+                <p id="note">Answers are quoted from my own write-ups. No AI model is used.</p>
             </main>
 
             {inPanel && chat?.work && (

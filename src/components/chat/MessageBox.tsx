@@ -58,6 +58,7 @@ const MessageBox = ({ active, view, onAsk }: Props) => {
                 rows={1}
                 maxLength={200}
                 placeholder="Ask about my work"
+                aria-describedby="note"
                 enterKeyHint="send"
                 value={text}
                 onChange={(event) => setText(event.target.value)}
